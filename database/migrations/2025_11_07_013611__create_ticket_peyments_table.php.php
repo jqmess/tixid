@@ -1,0 +1,35 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+       
+        Schema::create(table: 'ticket_payments', callback:function (Blueprint $table) {
+            $table->id();
+            $table->foreignId( 'ticket_id')->constrained('tickets');
+            $table->string( 'barcode');
+            $table->enum( 'status', ['paid-off','process']); 
+            $table->date( 'booked_date'); 
+            $table->date( 'paid_date')->nullable(); 
+            $table->timestamps();
+            $table->softDeletes();
+
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Shema::dropIfExists(table: 'ticket_payments');
+    }
+};
